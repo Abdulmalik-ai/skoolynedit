@@ -1,35 +1,43 @@
+```
 # Dependencies
-node_modules
-.pnp
-.pnp.js
+node_modules/
 
-# Next.js
-.next
-out
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.ENV
+.ENV.*
+.venv/
+.python-version
+pip-log.txt
+pip-selfcheck.json
+.pytest_cache/
+.mypy_cache/
+.coverage
+coverage/
+htmlcov/
 
-# Production
-build
-dist
+# Build artifacts
+dist/
+build/
+*.egg-info/
+.tox/
+.coverage*
 
-# Prisma
-prisma/generated
-
-# Environment
+# Environment variables
 .env
 .env.local
-.env.*.local
+.env.*
 
-# Debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Vercel
-.vercel
-
-# IDEs
-.vscode
-.idea
+# Editors
+.vscode/
+.idea/
 *.swp
 *.swo
 
@@ -37,31 +45,9 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 
-# Uploads (local dev)
-public/uploads/*
-!public/uploads/.gitkeep
-
-# Python artifacts
-__pycache__/
-**/__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-*.sqlite3
-*.db
-.venv/
-venv/
-env/
-backend/.venv/
-backend/venv/
-
-# Media/uploads
-uploads/
-backend/uploads/
-
-# Coverage
-coverage
-
 # Logs
-logs
 *.log
+
+# Temp files
+*.tmp
+```

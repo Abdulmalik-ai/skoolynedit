@@ -194,6 +194,8 @@ class Question(models.Model):
     correct_answer = models.CharField(max_length=1)
     points = models.IntegerField(default=1)
     order = models.IntegerField(default=0)
+    image = models.ImageField(upload_to='question_images/', blank=True, null=True)
+    image_url = models.CharField(max_length=500, blank=True, null=True)
     test = models.ForeignKey(Test, on_delete=models.CASCADE, related_name='questions')
 
     class Meta:

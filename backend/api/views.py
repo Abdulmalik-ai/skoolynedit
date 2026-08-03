@@ -1016,8 +1016,8 @@ def teacher_tests(request):
             max_score=data.get('maxScore', 100), 
             course=course
         )
-        for q in data.get('questions', []):
-            Question.objects.create(
+        for idx, q in enumerate(data.get('questions', [])):
+            question = Question.objects.create(
                 test=t, 
                 text=q['text'], 
                 option_a=q['optionA'], 
@@ -1027,8 +1027,15 @@ def teacher_tests(request):
                 option_e=q['optionE'], 
                 correct_answer=q['correctAnswer'], 
                 points=q.get('points', 1), 
-                order=q.get('order', 0)
+                order=q.get('order', idx)
             )
+            # Handle image upload if provided
+            if request.FILES.get(f'question_{idx}_image'):
+                question.image = request.FILES[f'question_{idx}_image']
+                question.save()
+            elif q.get('imageUrl'):
+                question.image_url = q.get('imageUrl')
+                question.save()
         return Response({'success': True, 'data': {'id': str(t.id)}}, status=201)
 
 @api_view(['GET', 'POST'])
