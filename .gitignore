@@ -41,6 +41,24 @@ Thumbs.db
 public/uploads/*
 !public/uploads/.gitkeep
 
+# Python artifacts
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.sqlite3
+*.db
+.venv/
+venv/
+env/
+backend/.venv/
+backend/venv/
+
+# Media/uploads
+uploads/
+backend/uploads/
+
 # Coverage
 coverage
 
