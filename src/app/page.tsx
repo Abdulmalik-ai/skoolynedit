@@ -73,51 +73,6 @@ export default async function LandingPage() {
         </div>
       </header>
 
-      {/* Hero Section with Image */}
-      <section className="relative w-full overflow-hidden bg-gradient-to-b from-slate-900 to-slate-800">
-        {/* Background Image - Optimized for mobile responsiveness */}
-        <div className="absolute inset-0 h-screen sm:h-auto md:h-screen w-full">
-          <img 
-            src="/hero.png"
-            alt="Skoolyn L.E.A.R.N Platform"
-            className="w-full h-full object-cover object-right sm:object-center"
-            loading="eager"
-          />
-          {/* Gradient overlay for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/0 to-black/0" />
-        </div>
-        
-        {/* Hero Content */}
-        <div className="relative h-screen sm:h-auto md:h-screen w-full flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 text-center">
-          <div className="max-w-3xl mx-auto z-10 space-y-6">
-            
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="py-16 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              { value: "10K+", label: "Active Students" },
-              { value: "500+", label: "Expert Teachers" },
-              { value: "1000+", label: "Courses Available" },
-              { value: "95%", label: "Success Rate" },
-            ].map((stat, i) => (
-              <div key={i} className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">
-                  {stat.value}
-                </div>
-                <div className="mt-2 text-sm text-slate-600 dark:text-slate-400 font-medium">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Featured Courses Section */}
       <section className="py-24 relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -22,6 +22,8 @@ interface Question {
   optionE: string
   correctAnswer: string
   points: string
+  imageUrl?: string
+  imageFile?: File | null
 }
 
 export default function NewTestPage() {
@@ -42,7 +44,7 @@ export default function NewTestPage() {
   }, [])
 
   const addQuestion = () => {
-    setQuestions([...questions, { text: "", optionA: "", optionB: "", optionC: "", optionD: "", optionE: "", correctAnswer: "A", points: "1" }])
+    setQuestions([...questions, { text: "", optionA: "", optionB: "", optionC: "", optionD: "", optionE: "", correctAnswer: "A", points: "1", imageUrl: "", imageFile: null }])
   }
 
   const removeQuestion = (idx: number) => { setQuestions(questions.filter((_, i) => i !== idx)) }
@@ -53,15 +55,44 @@ export default function NewTestPage() {
     setQuestions(next)
   }
 
+  const handleImageUpload = (idx: number, file: File) => {
+    const next = [...questions]
+    next[idx].imageFile = file
+    next[idx].imageUrl = URL.createObjectURL(file)
+    setQuestions(next)
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!title || !courseId || questions.length === 0) return toast.error("Fill required fields and add questions")
     setLoading(true)
+    
+    const formData = new FormData()
+    formData.append('title', title)
+    formData.append('description', description)
+    formData.append('timeLimit', String(timeLimit))
+    formData.append('maxScore', String(maxScore))
+    formData.append('courseId', courseId)
+    
+    questions.forEach((q, idx) => {
+      formData.append(`questions[${idx}][text]`, q.text)
+      formData.append(`questions[${idx}][optionA]`, q.optionA)
+      formData.append(`questions[${idx}][optionB]`, q.optionB)
+      formData.append(`questions[${idx}][optionC]`, q.optionC)
+      formData.append(`questions[${idx}][optionD]`, q.optionD)
+      formData.append(`questions[${idx}][optionE]`, q.optionE)
+      formData.append(`questions[${idx}][correctAnswer]`, q.correctAnswer)
+      formData.append(`questions[${idx}][points]`, q.points)
+      if (q.imageFile) {
+        formData.append(`question_${idx}_image`, q.imageFile)
+      }
+    })
+    
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/teacher/tests`, { credentials: 'include', 
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/teacher/tests`, { 
+        credentials: 'include',
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, description, timeLimit: Number(timeLimit), maxScore: Number(maxScore), courseId, questions }),
+        body: formData,
       })
       const data = await res.json()
       if (data.success) {

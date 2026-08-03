@@ -100,9 +100,19 @@ class SubmissionSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 class QuestionSerializer(serializers.ModelSerializer):
+    image_url = serializers.SerializerMethodField()
+    
     class Meta:
         model = Question
-        fields = ['id', 'text', 'option_a', 'option_b', 'option_c', 'option_d', 'option_e', 'correct_answer', 'points', 'order', 'test']
+        fields = ['id', 'text', 'option_a', 'option_b', 'option_c', 'option_d', 'option_e', 'correct_answer', 'points', 'order', 'test', 'image', 'image_url']
+    
+    def get_image_url(self, obj):
+        if obj.image:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image.url)
+            return obj.image.url
+        return obj.image_url
 
 class TestSerializer(serializers.ModelSerializer):
     questions = QuestionSerializer(many=True, read_only=True)
